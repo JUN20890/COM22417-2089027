@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COM22417 · 과제 설명 및 평가</title>
+<style>
+/* 독립 HTML 안내서: 외부 폰트·라이브러리 없이 실행합니다. */
+:root { --size:16px; --ink:#213747; --muted:#637684; --line:#dce5eb; --teal:#147967; --navy:#192f42; font-size:var(--size); color-scheme:light; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { margin:0; color:var(--ink); background:#f3f6f9; font:1rem/1.6 'Segoe UI','Malgun Gothic',sans-serif; overflow-wrap:anywhere; }
+main { max-width:1180px; margin:auto; padding:1.5rem 1.5rem 3rem; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:2rem; letter-spacing:-.05em; line-height:1.35; }
+h2 { font-size:1.35rem; letter-spacing:-.035em; }
+h3 { font-size:1.05rem; }
+a { color:var(--teal); text-underline-offset:.2em; }
+button { font:inherit; cursor:pointer; }
+button,a,summary { outline-offset:4px; }
+:focus-visible { outline:3px solid #60b5a5; }
+code { font-family:Consolas,'Malgun Gothic',monospace; font-size:.92em; overflow-wrap:anywhere; }
+pre { background:#edf3fb; border:1px solid #bdcce5; border-radius:.5rem; padding:.75rem; }
+.step>* { min-width:0; }
+td,th { overflow-wrap:anywhere; }
+p code,td code,li code { background:#eaf0f5; border-radius:.25rem; padding:.12rem .3rem; color:#354d69; }
+kbd { padding:.05rem .3rem; border:1px solid #cdd9e1; border-bottom-width:2px; border-radius:.25rem; background:#f7f9fb; font:inherit; font-size:.85em; }
+.note { color:var(--muted); font-size:.88rem; margin-top:.6rem; }
+.eyebrow { font-size:.75rem; letter-spacing:.13em; font-weight:700; color:#a4ead5; margin-bottom:.5rem; }
+.breadcrumb { color:var(--muted); font-size:.82rem; margin:0 0 .8rem; }
+.hero { background:linear-gradient(115deg,#192f42,#1c4554); border-radius:1rem; padding:1.8rem 2rem; color:white; display:flex; justify-content:space-between; align-items:center; gap:1.5rem; }
+.hero p:last-child { margin-top:.6rem; color:#c3d7df; }
+.hero-side { flex-shrink:0; border-left:1px solid #ffffff30; padding-left:2rem; display:grid; gap:.35rem; }
+.hero-side span { color:#b5d5de; font-size:.8rem; }
+.hero-side strong { font-size:1.2rem; }
+.quick-nav { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; background:#f3f6f9f5; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:.8rem 0; }
+.links { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; }
+.links a { color:var(--ink); text-decoration:none; font-size:.9rem; font-weight:600; }
+.reading { display:flex; align-items:center; gap:.3rem; font-size:.8rem; }
+.reading button { border:1px solid var(--line); border-radius:.3rem; background:white; color:var(--ink); padding:.15rem .35rem; }
+.scores { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:1.2rem 0; }
+.score { text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.1rem; background:white; border:1px solid var(--line); border-top:3px solid #5fa594; border-radius:.6rem; color:var(--ink); }
+.score small { display:block; font-size:.8rem; color:var(--muted); }
+.score b { color:var(--teal); font-size:1.7rem; letter-spacing:-.05em; }
+.score b span { font-size:.85rem; margin-left:.15rem; }
+.score:nth-child(2) { border-top-color:#8799c7; }
+.score:nth-child(3) { border-top-color:#c8aa73; }
+section { margin-top:2rem; }
+.section-title { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:.8rem; }
+.section-title p { font-size:.85rem; color:var(--muted); }
+.legend { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.7rem; font-size:.8rem; }
+.legend span { padding:.2rem .6rem; border-radius:.3rem; border:1px solid var(--line); background:white; }
+.legend .command-key { color:#dfedf2; background:var(--navy); border-color:var(--navy); }
+.legend .setting-key { color:#365474; background:#eaf1fa; }
+.steps { border:1px solid var(--line); border-radius:.7rem; background:white; overflow:hidden; }
+.step { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; padding:1.2rem 1.3rem; border-bottom:1px solid var(--line); }
+.step:last-child { border:0; }
+.step h3 { display:flex; gap:.55rem; align-items:center; margin-bottom:.4rem; }
+.step-number { display:inline-grid; place-items:center; background:#e5f2ed; color:var(--teal); width:1.75rem; height:1.75rem; border-radius:.45rem; font-size:.8rem; flex-shrink:0; }
+.step p { color:var(--muted); font-size:.92rem; }
+.step p+p { margin-top:.45rem; }
+.extract-steps { padding-left:1.2rem; margin:.5rem 0; font-size:.92rem; }
+.extract-steps li+li { margin-top:.4rem; }
+.command { background:var(--navy); color:#e6f5f7; border-radius:.5rem; overflow:hidden; margin:.5rem 0; }
+.command-head { display:flex; align-items:center; justify-content:space-between; padding:.4rem .75rem; border-bottom:1px solid #ffffff15; font-size:.75rem; color:#9bbbc9; }
+.copy { flex-shrink:0; white-space:nowrap; background:#ffffff10; color:#cbe4eb; border:1px solid #ffffff25; border-radius:.25rem; padding:.1rem .45rem; font-size:.75rem; }
+.command pre { padding:.75rem; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; font-size:.9rem; background:transparent; border:0; border-radius:0; }
+.settings { background:#edf3fb; border:1px solid #d9e3f1; border-radius:.5rem; padding:.8rem 1rem; }
+.settings strong { color:#365474; font-size:.85rem; }
+.expected { background:#edf7f1; border:1px solid #cce4d5; border-left:3px solid #379b6a; border-radius:.5rem; padding:.7rem .85rem; margin-top:.65rem; }
+.expected strong { display:block; color:#226344; font-size:.85rem; }
+.expected pre { margin:.35rem 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.88rem; line-height:1.6; background:#f6fcf8; border-color:#cce4d5; }
+.expected p { margin:.35rem 0 0; }
+.settings pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.9rem; margin:.4rem 0 0; }
+.settings p { margin-top:.3rem; }
+.hint { background:#e8f4ee; border-left:3px solid #4d9c83; padding:.65rem .9rem; border-radius:.3rem; font-size:.9rem; margin-top:.7rem; }
+.hint strong { color:#226c55; }
+.guide-notice { border:1px solid; border-left-width:4px; border-radius:.5rem; padding:.8rem 1rem; margin:.7rem 0; font-size:.92rem; }
+.guide-notice strong { color:inherit; }
+.guide-notice p,.step .guide-notice p { color:inherit; }
+.guide-notice p+p { margin-top:.4rem; }
+.guide-keep { background:#e7f4ee; border-color:#438469; color:#18543f; }
+.guide-change { background:#fff1df; border-color:#b77a2f; color:#743d0c; }
+.guide-stop { background:#fcebed; border-color:#b45b6b; color:#8c2032; }
+.command .env-personal { color:#ffe0a3; }
+.command .env-fixed { color:#a4ead5; }
+.guide-version-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.7rem; }
+.guide-version-grid .guide-notice { margin:0; }
+.table-shell { overflow-x:auto; border:1px solid var(--line); border-radius:.6rem; background:white; }
+table { border-collapse:collapse; width:100%; font-size:.9rem; text-align:left; }
+th,td { border-bottom:1px solid var(--line); padding:.7rem .9rem; vertical-align:top; }
+th { font-weight:600; }
+thead th { background:#eaf0f5; color:#50677b; font-size:.82rem; }
+tbody th { width:21%; }
+tbody tr:last-child>* { border-bottom:0; }
+details { border:1px solid var(--line); border-radius:.5rem; background:white; margin-top:.7rem; }
+summary { padding:.7rem .9rem; cursor:pointer; color:var(--ink); font-size:.9rem; font-weight:600; }
+.detail-body { padding:.2rem 1rem 1rem; }
+.detail-body p,.detail-body li { font-size:.9rem; }
+.detail-body ul { padding-left:1.2rem; margin:.5rem 0; }
+.detail-body li+li { margin-top:.3rem; }
+.detail-body pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
+.command-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+.command-grid article { background:white; border:1px solid var(--line); border-radius:.6rem; padding:.9rem; }
+.command-grid h3 { font-size:.95rem; }
+.command-grid .command { margin-bottom:0; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; color:#93a4b1; margin:0 0 .8rem; }
+.flow b { padding:.3rem .6rem; background:#e5ecf5; border-radius:.3rem; font-size:.85rem; color:#415d79; font-weight:500; }
+#student-env-fields th { width:36%; }
+.rubric { min-width:670px; }
+.rubric tbody th { width:15%; }
+.rubric th strong { display:block; font-size:1.35rem; color:var(--teal); margin-top:.2rem; }
+.rubric td:nth-child(3) { width:32%; }
+.rubric ul { list-style:none; padding:0; margin:0; }
+.rubric li { display:flex; justify-content:space-between; gap:.7rem; }
+.rubric li b { white-space:nowrap; color:var(--teal); }
+.rubric tfoot { background:var(--navy); color:white; }
+.rubric tfoot th { width:auto; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-top:.8rem; }
+.card { padding:1rem; background:white; border:1px solid var(--line); border-radius:.6rem; }
+.card p { font-size:.9rem; color:var(--muted); margin-top:.3rem; }
+.card ul { padding-left:1.1rem; font-size:.9rem; margin:.5rem 0 0; }
+.deadline { color:var(--teal); font-size:1.3rem; }
+.final-submission { margin-top:3rem; border:3px solid var(--navy); border-radius:1rem; background:white; overflow:hidden; box-shadow:0 .5rem 1.5rem #192f4212; }
+.final-submit-head { padding:1.4rem 1.5rem; background:var(--navy); color:white; border-bottom:5px solid #69cbb1; }
+.final-submit-head h2 { font-size:2rem; line-height:1.35; margin:.3rem 0; }
+.final-submit-head p { color:#cfe7e7; }
+.final-submit-kicker { font-size:.85rem; font-weight:700; letter-spacing:.06em; }
+.final-submit-list { counter-reset:submission; list-style:none; margin:0; padding:1.5rem; display:grid; gap:1rem; }
+.final-submit-list li { counter-increment:submission; display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.85rem; padding:1rem; border:1px solid var(--line); border-radius:.6rem; background:#f5f8fb; }
+.final-submit-list li::before { content:counter(submission); display:grid; place-items:center; align-self:start; width:2rem; height:2rem; border-radius:50%; background:var(--navy); color:white; font-weight:700; }
+.final-submit-list li>div { min-width:0; }
+.final-submit-list h3 { font-size:1.15rem; margin-bottom:.4rem; }
+.final-submit-list p { font-size:.95rem; }
+.final-submit-list code { display:block; background:#eaf0f5; padding:.55rem .7rem; border-radius:.35rem; color:#354d69; }
+.final-submit-list pre { margin:.5rem 0; padding:0; border:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.final-submit-action { padding:1.2rem 1.5rem; background:#e3f5ed; border-top:2px solid #69cbb1; color:#164f43; font-size:1.2rem; font-weight:700; }
+footer { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; display:flex; justify-content:space-between; gap:1rem; }
+@media(max-width:760px) { #student-env-fields table,#student-env-fields tbody,#student-env-fields tr,#student-env-fields th,#student-env-fields td { display:block; width:auto; } #student-env-fields thead { display:none; } #student-env-fields th { border-bottom:0; background:#eaf0f5; } main { padding:1rem .8rem 2rem; } .hero { padding:1.2rem; align-items:flex-start; flex-direction:column; gap:1rem; } .hero-side { border-left:0; border-top:1px solid #ffffff30; padding:1rem 0 0; width:100%; } h1 { font-size:1.65rem; } .step { grid-template-columns:1fr; gap:.6rem; padding:1rem; } .scores { gap:.45rem; } .score { padding:.7rem; display:block; } .score small { display:none; } .score b { display:block; font-size:1.4rem; } .command-grid,.two-col { grid-template-columns:1fr; } .reading { margin-left:auto; } th,td { padding:.65rem; } .source-table { min-width:570px; } }
+@media(max-width:760px) {
+  .final-submit-head,.final-submit-action { padding:1rem; }
+  .final-submit-list { padding:.8rem; gap:.7rem; }
+  .final-submit-list li { padding:.8rem; gap:.6rem; grid-template-columns:1.75rem minmax(0,1fr); }
+  .final-submit-list li::before { width:1.75rem; height:1.75rem; }
+  #submit table,#submit tbody,#submit tr,#submit th,#submit td { display:block; width:auto; }
+  #submit thead { display:none; }
+  #submit tbody th { background:#eaf0f5; border-bottom:0; }
+  #render-db-troubleshooting table,#render-db-troubleshooting tbody,#render-db-troubleshooting tr,#render-db-troubleshooting th,#render-db-troubleshooting td { display:block; width:auto; }
+  #render-db-troubleshooting thead { display:none; }
+  #render-db-troubleshooting tbody th { background:#eaf0f5; border-bottom:0; }
+  #render-db-troubleshooting td::before { display:block; font-weight:600; color:var(--teal); }
+  #render-db-troubleshooting td:nth-child(2)::before { content:'로컬 PC'; }
+  #render-db-troubleshooting td:nth-child(3)::before { content:'Render'; }
+  #render-db-troubleshooting td[colspan]::before { content:'공통'; }
+}
+@media print { .quick-nav,.copy { display:none; } body { background:white; font-size:10pt; } main { max-width:none; padding:0; } .hero,.command,.settings,.rubric tfoot { print-color-adjust:exact; } details:not([open])>.detail-body { display:block; } .table-shell { overflow:visible; } .rubric,.source-table { min-width:0; } tr,.step,.card { break-inside:avoid; } .command-grid { grid-template-columns:repeat(3,1fr); } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body><main>
+<p class="breadcrumb">배재대학교 &gt; 소프트웨어학 &gt; 빅데이터머신러닝 &gt; 2026년 2학기</p>
+<header class="hero"><div><p class="eyebrow">COM22417 · STUDENT GUIDE</p><h1>과제 설명 및 평가</h1><p>환경을 준비하고, 세 과제를 수행하고, Render 사이트에서 결과를 확인하세요.<br>OML = Oracle Machine Learning</p></div><div class="hero-side"><span>제출 마감 · KST</span><strong>2026.12.18 금요일 18:00</strong><span>본인 정보·Git·Render·DB 계정 → LMS 과제</span></div></header>
+<nav class="quick-nav" aria-label="안내서 메뉴"><div class="links"><a href="#setup">01 개발환경 설정</a><a href="#run">02 과제 수행방법</a><a href="#assessment">03 과제 평가 기준</a><a href="#deployment">04 Git·Render 배포</a></div><div class="reading"><button id="font-minus" aria-label="글자 작게">가−</button><output id="font-size">16</output><button id="font-plus" aria-label="글자 크게">가+</button></div></nav>
+<p class="note">실습 화면의 제출 안내는 좌측 메뉴 하단의 <strong>「과제 설명 및 평가」</strong>에서 확인합니다. 모바일에서는 메뉴를 열어 같은 항목을 선택하세요. 이 안내서 맨 마지막의 제출 방법에 따라 LMS 과제에 작성하세요.</p>
+<div class="scores" aria-label="과제 배점"><a href="#basic-task" class="score"><div><strong>기본과제</strong><small>화면에서 실행하며 이해</small></div><b>50<span>점</span></b></a><a href="#mission-task" class="score"><div><strong>미션과제</strong><small>예시 SQL 적용·수정</small></div><b>30<span>점</span></b></a><a href="#creative-task" class="score"><div><strong>창의과제</strong><small>데이터·SQL 직접 설계</small></div><b>20<span>점</span></b></a></div>
+<section id="setup">
+<div class="section-title"><h2>01. 개발환경 설정</h2><p>Windows x64 · Python 3.12~3.14 · VS Code</p></div>
+<p class="note"><strong>진한 배경은 실행할 명령</strong>, 연한 배경은 설정값·출력 예시입니다.</p>
+<div id="python-compatibility" class="guide-version-grid" aria-label="이 프로젝트의 Python 지원 버전">
+<div class="guide-notice guide-keep"><strong>✓ 사용 가능 · Python 3.12.x / 3.13.x / 3.14.x · 64비트</strong><p>수업에서 검증한 <strong>Python 3.12 x64</strong>를 권장합니다. 설치 스크립트는 3.13·3.14 x64도 허용합니다.</p></div>
+<div class="guide-notice guide-stop"><strong>× 이 프로젝트에서 사용 불가 · Python 3.15 이상 / 3.11 이하 / 32비트</strong><p><code>setup.ps1</code>이 거부하는 구성입니다. 지원 버전을 추가 설치하고 이 프로젝트에서 선택하세요.</p></div>
+</div>
+<div class="steps">
+<article class="step"><div><h3><span class="step-number">1</span>학번 폴더에 압축 풀기</h3><ol class="extract-steps"><li>원하는 위치에 본인 학번 폴더를 만듭니다.</li><li>받은 <code>COM22417_학번_날짜.zip</code>을 그 폴더에 바로 풉니다. ZIP 이름의 폴더를 한 겹 더 만들지 않습니다.</li><li>VS Code의 <strong>파일 → 폴더 열기</strong>에서 학번 폴더를 선택합니다.</li></ol></div><div class="settings"><strong>이렇게 보이면 정상입니다</strong><pre><code>20260001/
+├ app.py
+├ manage.py
+├ sql/
+├ scripts/
+├ security/
+└ COM22417_과제설명및평가.html</code></pre><p>학번 폴더 바로 아래에 app.py가 있어야 합니다. 저장 위치는 자유입니다.</p></div></article>
+<article class="step" id="python-check"><div><h3><span class="step-number">2</span>설치된 Python 모두 확인하기</h3><p>VS Code의 <strong>터미널 → 새 터미널 → PowerShell</strong>에서 실행합니다. <code>py -0p</code>는 설치된 버전과 실행파일 경로를, <code>python</code> 명령은 현재 기본 실행기를 보여 줍니다.</p><p>여러 버전이 있으면 <strong>3.12·3.13·3.14 중 하나의 64비트 실행기</strong>를 선택합니다. 목록의 별표(*)는 기본 버전 표시이며 이 과제의 권장 버전 표시가 아닙니다. 다른 버전을 제거할 필요는 없습니다.</p><p>지원 버전이 없으면 <a href="https://www.python.org/downloads/windows/">Python 공식 Windows 다운로드</a>에서 <strong>3.12 x64</strong>를 추가 설치하고 VS Code를 완전히 닫았다 다시 엽니다. <a href="https://code.visualstudio.com/Download">VS Code 공식 설치</a></p><p class="note"><a href="https://docs.python.org/3.14/using/windows.html" target="_blank" rel="noopener">Python 공식 Windows 실행기 안내</a> · 최신 Install Manager의 <code>py list</code>도 사용할 수 있습니다.</p></div><div><div class="command"><div class="command-head"><span>PowerShell · 설치 버전·경로와 현재 기본 실행기 확인</span></div><pre><code>py -0p
+Get-Command python -All | Select-Object -ExpandProperty Source
+python -c "import sys,struct; print(sys.executable); print(sys.version.split()[0]); print('bits:',struct.calcsize('P')*8)"</code></pre></div><div class="command"><div class="command-head"><span>PowerShell · 사용할 3.12를 지정해 확인</span></div><pre><code>py -3.12 -c "import sys,struct; print(sys.executable); print(sys.version.split()[0]); print('bits:',struct.calcsize('P')*8)"</code></pre></div><div class="expected"><strong>정상 출력 예시 · 입력하지 마세요</strong><pre>…\Python312\python.exe
+3.12.9
+bits: 64</pre></div><p class="note">3.13 또는 3.14를 선택하려면 위 명령과 다음 설치 명령의 <code>-3.12</code>를 같은 번호로 바꿉니다. ‘버전을 찾을 수 없음’이면 먼저 해당 버전을 설치하세요. <code>py</code>가 없으면 다음 단계의 ‘실행파일 경로로 지정’ 안내를 사용합니다.</p></div></article>
+<article class="step" id="venv-setup"><div><h3><span class="step-number">3</span>선택한 Python으로 가상환경 설치</h3><p>학번 폴더를 연 <strong>PowerShell 터미널</strong>에서 오른쪽 명령을 차례로 실행합니다. 선택한 Python의 실제 경로를 <code>-PythonExe</code>로 전달해 이 폴더의 <code>.venv</code>를 만듭니다.</p><div class="guide-notice guide-change"><strong>! 기존 .venv가 있으면 먼저 확인</strong><p><code>setup.ps1</code>은 기존 가상환경을 재사용합니다. <code>-PythonExe</code>만 바꾸거나 VS Code 인터프리터를 선택해도 기존 .venv의 Python 버전은 바뀌지 않습니다. 버전을 바꿔야 하면 아래 ‘기존 가상환경의 버전 바꾸기’를 따르세요.</p></div><p><kbd>Ctrl+Shift+X</kbd> → <code>@recommended</code>에서 <strong>Python·Pylance·Python Debugger</strong> 중 없는 확장만 설치합니다.</p></div><div><div class="command"><div class="command-head"><span>PowerShell · Python 3.12를 지정해 설치</span></div><pre><code>$omlPython = py -3.12 -c "import sys; print(sys.executable)"
+if ($LASTEXITCODE -ne 0 -or -not $omlPython) { throw 'Python 3.12 실행기를 먼저 확인하세요.' }
+.\scripts\setup.ps1 -PythonExe $omlPython</code></pre></div><div class="expected"><strong>이 문구가 나오면 설치·활성화 완료</strong><pre>No broken requirements found.
+Ready. …
+OML project environment is active.
+Python: …\.venv\Scripts\python.exe
+venv: True</pre></div><p class="note"><kbd>Ctrl+Shift+P</kbd> → Python: Select Interpreter → Enter interpreter path… → Find… → 본인 폴더의 <code>.venv\Scripts\python.exe</code>를 선택합니다.</p>
+<div class="command"><div class="command-head"><span>PowerShell · 완성된 가상환경의 버전·경로·64비트 확인</span></div><pre><code>.\.venv\Scripts\python.exe -c "import sys,struct; print(sys.executable); print(sys.version.split()[0]); print('venv:',sys.prefix != sys.base_prefix); print('bits:',struct.calcsize('P')*8)"</code></pre></div><p class="note">경로가 본인 학번 폴더의 .venv이고 선택한 3.12.x(또는 3.13.x/3.14.x), <code>venv: True</code>, <code>bits: 64</code>인지 확인합니다.</p>
+<details id="python-path-setup"><summary>py가 없을 때 · 실행파일 경로로 지정</summary><div class="detail-body"><p>설치된 Python의 <code>python.exe</code> 경로를 확인해 아래 예시 경로를 바꿉니다. 공백이 있는 경로도 큰따옴표로 감싸며 PowerShell에서 실행할 때는 앞에 <code>&amp;</code>를 붙입니다. 버전·64비트 확인 후 설치하세요.</p><div class="command"><div class="command-head"><span>PowerShell · 본인의 실제 경로로 바꾼 후 실행</span></div><pre><code>&amp; "C:\Users\본인\AppData\Local\Programs\Python\Python312\python.exe" -c "import sys,struct; print(sys.version.split()[0]); print('bits:',struct.calcsize('P')*8)"
+.\scripts\setup.ps1 -PythonExe "C:\Users\본인\AppData\Local\Programs\Python\Python312\python.exe"</code></pre></div><p><code>.\scripts\setup.ps1</code>만 실행하면 새 .venv를 만들 때 3.14 → 3.13 → 3.12 순으로 자동 탐색합니다. 원하는 버전을 확실히 선택하려면 위처럼 직접 지정하세요.</p></div></details>
+<details id="python-venv-recreate"><summary>기존 .venv의 Python 버전 바꾸기</summary><div class="detail-body"><ol><li>본인 로컬 서비스는 <code>.\scripts\stop.ps1</code>로 종료하세요. 로그인 세션도 종료됩니다.</li><li>디버깅·터미널을 닫고 프로젝트의 .venv만 사용하지 않은 이름(예: .venv-backup-1)으로 변경해 보관하세요.</li><li>새 PowerShell에서 설치할 버전을 확인한 뒤 위의 <code>-PythonExe</code> 명령으로 새 .venv와 패키지를 설치하고 버전·경로·64비트를 확인하세요.</li><li>VS Code에서 새 <code>.venv\Scripts\python.exe</code>를 선택한 뒤 서비스를 시작하세요. 다른 PC에서도 .venv를 새로 만듭니다.</li></ol><p>활성화는 기존 환경을 선택합니다. Python 버전을 변경하려면 가상환경을 다시 만들어야 합니다.</p></div></details>
+</div></article>
+<article class="step" id="personal-settings"><div><h3><span class="step-number">4</span>2개 설정 파일을 본인 정보로 수정</h3>
+<p>압축을 푼 <strong>본인 학번 폴더</strong>에서 VS Code 탐색기 → <strong>security</strong>를 펼칩니다. 아래 두 파일을 수정하고 각각 <kbd>Ctrl+S</kbd>로 저장하세요. 파일명 뒤에 .txt를 붙이지 않습니다.</p>
+<details id="student-env-fields" open><summary>student.env · 항목별 입력 기준</summary><div class="detail-body"><div class="table-shell"><table><thead><tr><th>항목</th><th>수정 방법</th></tr></thead><tbody>
+<tr><th>DB_USER<br>DB_PASSWORD</th><td>첫 로컬 실행은 비워 둡니다. 웹에서 JSON의 계정과 입력한 DB 비밀번호로 접속에 성공하면 자동 저장됩니다.</td></tr>
+<tr><th>DB_DSN</th><td>제공 Wallet의 서비스 별칭. 예시 pcuora_low를 사용하고 변경 시 tnsnames.ora의 별칭과 맞춥니다.</td></tr>
+<tr><th>WALLET_PASSWORD</th><td>배포한 압축소스의 <code>security/student.env</code>에 포함된 값을 유지하세요. 아래 안내 문구로 덮어쓰지 않습니다. 개인 DB 로그인 비밀번호와 다르며 Wallet을 새로 발급받았다면 해당 Wallet의 다운로드 암호를 사용합니다.</td></tr>
+<tr><th>WALLET_ZIP<br>WALLET_DIR</th><td><strong>로컬:</strong> WALLET_ZIP=security/Wallet_PCUORA.zip을 유지하고 WALLET_DIR는 비워 두거나 추가하지 않습니다. 본인 프로젝트 security 안에 원본 ZIP이 있어야 합니다. <strong>Render:</strong> ZIP 대신 <a href="#render-environment">WALLET_DIR=/etc/secrets와 Secret Files</a>를 사용합니다. 로컬 설정에 /etc/secrets를 넣지 마세요.</td></tr>
+<tr><th>ORACLE_CLIENT_LIB</th><td>기본 Thin 연결은 비워 둡니다.</td></tr>
+</tbody></table></div><p>없으면 setup.ps1이 student.env.example에서 생성합니다. 이 파일은 로컬 전용이며 Git에 올라가지 않습니다.</p></div></details>
+</div><div><div class="settings"><strong>security/student.env · 설정 형식 예시 · 제공본 Wallet 값 유지</strong><pre><code>DB_USER=
+DB_PASSWORD=
+DB_DSN=pcuora_low
+WALLET_PASSWORD="본인의_Wallet_다운로드_암호"
+WALLET_ZIP=security/Wallet_PCUORA.zip
+ORACLE_CLIENT_LIB=</code></pre></div>
+<details id="student-roster" open><summary>students.json · 본인 한 명으로 변경</summary><div class="detail-body"><pre><code>[
+  {"student_id":"20260001","name":"홍길동","department":"소프트웨어학과","grade":4,"db_user":"STUDENT00"}
+]</code></pre>
+<ul><li><strong>student_id</strong>: 본인 학번을 문자열로 입력합니다. 예시 학번을 그대로 사용하지 마세요.</li>
+<li><strong>name</strong>: 로그인할 때 입력할 본인 이름. 글자·공백이 일치해야 합니다.</li>
+<li><strong>db_user</strong>: 발급받은 Oracle 계정의 대문자 ID. 학번과 다르며 STUDENT00은 예시입니다.</li>
+<li><strong>department / grade</strong>: 본인 학과 / 숫자 학년. 두 항목은 선택입니다.</li></ul>
+<p>대괄호 안에 본인 한 행만 남깁니다. 문자열은 큰따옴표, 마지막 항목 뒤 쉼표·주석은 금지합니다. 비밀번호는 추가하지 않습니다. <strong>본인 Git에는 이 파일이 포함됩니다.</strong></p>
+</div></details></div></article>
+<article class="step"><div><h3><span class="step-number">5</span>로컬에서 시작하고 로그인하기</h3><p>시작 명령이 출력한 주소를 열고 <strong>로그인</strong>을 누르세요. 메인 본문에 학번·이름·DB 비밀번호를 입력하고 <strong>DB 연결 테스트 → 로그인</strong> 순서로 진행합니다.</p><p>메인 접속 카드에서 본인 정보·발급 계정·접속 위치·연결 결과를 확인한 뒤 과제를 여세요. Render에서도 같은 순서로 확인합니다.</p><p class="note">로컬에서 ‘입력값 저장’을 선택하면 학번·이름·DB 비밀번호가 브라우저에 저장됩니다. 공용 PC에서는 해제하세요.</p></div><div><div class="command"><div class="command-head"><span>PowerShell · 서비스 시작</span></div><pre><code>.\scripts\start.ps1</code></pre></div><div class="expected"><strong>정상 출력 예시</strong><pre>OML Studio is ready: http://127.0.0.1:22417</pre><p>기본 주소: <a href="http://127.0.0.1:22417">http://127.0.0.1:22417</a></p></div><p class="note">22417이 사용 중이면 다른 포트를 선택합니다. <code>OML Studio is ready:</code> 또는 <code>Already running:</code> 뒤의 실제 주소로 접속하세요. 서버 재시작 후에는 다시 로그인합니다.</p></div></article>
+</div>
+<p>로그인에서 Tab은 학번 → 이름 → 비밀번호 순서입니다. 읽기 전용 DB 계정은 건너뛰며 Shift+Tab은 역순입니다.</p>
+<details id="settings-handoff"><summary>파일 수정 → 본인 Git → Render 연결 관계</summary><div class="detail-body"><div class="table-shell"><table><thead><tr><th>로컬 파일</th><th>본인 Git</th><th>Render 설정</th></tr></thead><tbody>
+<tr><th>security/student.env</th><td>제외</td><td>자동 전달되지 않습니다. DB_USER·DB_PASSWORD·DB_DSN·Wallet 암호를 Environment에 직접 입력하고 WALLET_DIR=/etc/secrets를 설정합니다.</td></tr>
+<tr><th>security/students.json</th><td>본인 한 행 포함</td><td>Git의 파일로 학번·이름 확인 → db_user 자동 설정</td></tr>
+<tr><th>Wallet_PCUORA.zip</th><td>제외</td><td>tnsnames.ora·ewallet.pem만 Secret Files에 등록</td></tr>
+</tbody></table></div><p>로컬·Render 모두 DB 비밀번호를 입력합니다. <a href="#github">본인 Git 배포</a> 후 <a href="#render-settings">Render 등록</a>으로 진행하세요.</p></div></details>
+<details><summary>설치·터미널이 잘 안 될 때</summary><div class="detail-body"><div class="table-shell"><table><thead><tr><th>상황</th><th>할 일</th></tr></thead><tbody>
+<tr><th>(.venv)가 안 보임</th><td>아래 활성화 명령 실행 → 본인 폴더의 .venv 경로와 <code>venv: True</code> 확인.</td></tr>
+<tr><th>설치 상태 확인</th><td><code>.\scripts\check-environment.ps1</code> 실행. Python 3.12~3.14 / 64비트 / venv: True / No broken requirements found. 확인.</td></tr>
+<tr><th>스크립트 실행 차단</th><td>차단될 때만 현재 터미널에서 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code> 실행 후 재시도.</td></tr>
+<tr><th>Python 실행기를 못 찾음</th><td><code>.\scripts\setup.ps1 -PythonExe "실제 Python 경로"</code>로 지정.</td></tr>
+<tr><th>다른 PC·폴더로 이동</th><td>.venv를 복사하지 말고 새 위치에서 setup 재실행.</td></tr>
+<tr><th>오프라인 설치</th><td>별도 설치자료를 받은 뒤 <code>.\scripts\setup.ps1 -AssetsPath "..\설치자료"</code>. 제공 wheel은 Python 3.12 x64용이며 DB 접속에는 인터넷이 필요.</td></tr>
+</tbody></table></div><div class="command"><div class="command-head"><span>PowerShell · 현재 터미널 활성화</span></div><pre><code>. .\scripts\terminal-init.ps1</code></pre></div>
+<p>새 터미널은 <strong>＋ 옆 ▼ → OML (.venv)</strong>를 선택합니다. 항목이 없으면 Developer: Reload Window로 다시 읽습니다. 확장 자동 설치는 setup에 <code>-InstallExtensions</code>를 붙일 때만 실행합니다. 전역 PATH·사용자 설정은 바꾸지 않습니다.</p>
+<p>이전 배포본의 <code>python.defaultInterpreterPath</code> 경고가 남으면 프로젝트의 <code>.vscode/settings.json</code>에서 그 항목만 제거하고 .venv 실행기를 다시 선택합니다.</p></div></details>
+<details id="db-password-recovery"><summary>DB 비밀번호를 잊었을 때 · DBA 조회와 재설정</summary><div class="detail-body">
+<p>Oracle은 단방향 해시로 인증합니다. <strong>DBA도 기존 비밀번호 원문을 조회하거나 복호화할 수 없습니다.</strong> DBA_USERS의 PASSWORD_VERSIONS는 해시 종류입니다.</p>
+<ol><li>발급 기록, 본인 Render Environment의 DB_PASSWORD 또는 로컬 security/student.env를 확인하고 실제 접속으로 최신 암호인지 검증하세요.</li><li>기록이 없으면 담당자에게 재발급을 요청하세요. Autonomous Database의 ADMIN은 ALTER USER로 새 암호를 지정할 수 있습니다.</li><li>새 암호를 로컬 설정과 Render의 DB_PASSWORD에 반영하고 배포 후 로그인하세요. WALLET_PASSWORD는 별도입니다.</li></ol>
+<p class="note">평가용 DB 계정·암호는 LMS 과제 제출란으로 담당자에게만 전달하세요. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/database-authentication-users1.html" target="_blank" rel="noopener">Oracle 비밀번호 인증 원리</a> · <a href="https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/manage-users-create.html" target="_blank" rel="noopener">Autonomous Database 사용자 암호 변경</a></p>
+</div></details>
+<details><summary>실제 DB 접속 실패 · 오류 코드별 확인</summary><div class="detail-body"><p><strong>로그인의 DB 연결 테스트부터 확인하세요.</strong> 접속은 되는데 미션·창의 객체가 없으면 아래 <a href="#mission-task">미션 수행 순서</a>를 진행합니다.</p><div class="table-shell"><table><thead><tr><th>오류</th><th>확인할 것</th></tr></thead><tbody>
+<tr><th>ORA-01017</th><td>students.json의 db_user, 발급 DB 비밀번호·대소문자. 잊었다면 <a href="#db-password-recovery">비밀번호 확인·재설정 안내</a>를 확인합니다.</td></tr>
+<tr><th>ORA-28000 / 28001</th><td>계정 잠금·암호 만료. 담당자에게 해제·재발급 요청</td></tr>
+<tr><th>Wallet / ORA-12154</th><td>원본 Wallet ZIP·Wallet 암호·DB_DSN 서비스 별칭</td></tr>
+<tr><th>ORA-29024</th><td>최신 Wallet·PC 날짜·보안 프록시. 인증서 검증은 유지</td></tr>
+<tr><th>DPY-6005 / 네트워크</th><td>인터넷·필요한 VPN·방화벽·DB 실행 상태</td></tr>
+<tr><th>DPI-1047 (Thick)</th><td>Client 경로·Python/Client x64. VC++ Runtime이 없거나 부족할 때만 <a href="https://aka.ms/vc14/vc_redist.x64.exe">공식 Runtime</a> 설치</td></tr>
+<tr><th>ORA-12860</th><td>병렬 DML 잠금 충돌. sql/session.sql 설정과 화면의 조치 확인</td></tr></tbody></table></div><p>문의할 때는 오류 코드와 이미 확인한 항목을 전달하세요. 로그는 <code>runtime/server.err.log</code>에 있습니다. 비밀번호·Wallet은 보내지 마세요.</p></div></details>
+<div class="command-grid"><article><h3>다음 실행</h3><div class="command"><div class="command-head"><span>PowerShell</span></div><pre><code>.\scripts\start.ps1</code></pre></div></article><article><h3>서비스 중지</h3><div class="command"><div class="command-head"><span>PowerShell</span></div><pre><code>.\scripts\stop.ps1</code></pre></div></article><article><h3>Python 변경 적용</h3><div class="command"><div class="command-head"><span>PowerShell</span></div><pre><code>.\scripts\restart.ps1</code></pre></div></article></div>
+<p class="note">자동 재시작은 사용하지 않습니다. HTML·JS·CSS는 새로고침, SQL은 DB에 적용 후 연계, Python은 재시작 후 재로그인합니다. 로그인 유휴 시간은 30분이며 화면에서 시간을 연장할 수 있습니다.</p>
+</section>
+<section id="run">
+<div class="section-title"><h2>02. 과제 수행방법</h2><p>현황 → 학습데이터 → 모델 생성·비교 → 예측 실행 → 현황에서 최종 확인</p></div>
+<div class="hint"><strong>DATA 원본 → PREPARED 전처리 저장값 → RAW/CLEAN 모델 → 새 입력 예측</strong><br>전처리와 모델 학습은 별도 작업입니다. 학습에는 TRAIN 중 FIT_YN=Y인 행만 사용하며 TEST·예측 입력은 제외합니다.</div>
+<div class="table-shell"><table><thead><tr><th>지원 기능</th><th>기본과제</th><th>미션과제</th><th>창의과제</th></tr></thead><tbody>
+<tr><th>데이터</th><td>고정 기본 미션·CSV</td><td>번호가 붙은 12종 중 하나 선택</td><td>본인이 준비한 CSV</td></tr>
+<tr><th>테이블·프로시저</th><td>화면에서 생성·등록</td><td>선택 미션 SQL을 실행·수정</td><td>SQL 직접 작성·실행</td></tr>
+<tr><th>CSV 파일 적재</th><td colspan="3">화면에서 로컬 파일 선택 → 적재 확인 → DB 저장</td></tr>
+<tr><th>전처리·모델 생성</th><td>화면 버튼 실행</td><td>제공 SQL을 직접 실행</td><td>작성한 SQL을 직접 실행</td></tr>
+<tr><th>전처리·모델 결과 연계</th><td>실행 후 상태 갱신</td><td colspan="2">SQL 실행 결과 연계 버튼 → 현재 DB 상태 확인</td></tr>
+<tr><th>조회·TEST 평가·예측</th><td colspan="3">준비된 본인 객체·모델을 화면에서 조회·실행</td></tr>
+</tbody></table></div>
+<article class="card" id="basic-task"><h3>기본과제 · 고정 데이터로 전체 흐름 익히기</h3>
+<ol><li><strong>현황:</strong> 기본 미션의 스키마·데이터를 확인합니다. <strong>테이블 생성 → 프로시저 최초 등록</strong>을 실행합니다. 이미 준비되었으면 반복 생성하지 않습니다.</li>
+<li><strong>학습데이터:</strong> 학습·TEST CSV 다운로드 → 파일 선택 → 최초 적재 → 원본 데이터 조회. RAW와 CLEAN을 각각 선택하여 <strong>전처리 실행·저장 → 저장값 조회</strong>를 수행합니다.</li>
+<li><strong>모델 생성·비교:</strong> RAW·CLEAN 각각 <strong>최초 학습</strong> 후 <strong>TEST 평가·새로고침</strong>으로 같은 TEST의 정확도·오분류를 비교합니다. 원하는 모델을 기본 예측 모델로 지정할 수 있습니다.</li>
+<li><strong>예측 실행:</strong> 예측 CSV 다운로드 → 파일 선택·적재 → 입력 조회 → ① RAW 예측 → ② CLEAN 예측으로 같은 입력의 결과를 비교합니다. 최종 성공 여부는 현재 모델·입력의 실행 결과로 확인합니다.</li>
+<li><strong>현황:</strong> 최종 현황 확인 → 네 단계의 세부 작업 확인 → <strong>기본과제 성공</strong> 도장과 본인 정보를 확인합니다.</li></ol>
+<p class="note">기본과제는 SQL 수정 없이 수행할 수 있습니다. 코딩도움말로 실행 흐름을 확인하고 데이터·전처리·평가 결과를 본인의 말로 설명하세요.</p></article>
+<article class="card" id="mission-task"><h3>미션과제 · 예시를 선택하고 SQL로 구현하기</h3>
+<ol><li><strong>미션 선택.</strong> 12종의 <strong>스키마 조회 → 데이터 조회</strong>에서 목적·변수·유효값을 확인하고 <strong>이 미션 선택</strong>을 누르세요.</li>
+<li><strong>객체 준비.</strong> 선택 카드의 스키마 조회에 네 객체의 작업번호가 표시됩니다. <strong>① DATA → ② PREPARED → ③ PREDICT → ④ RUN</strong> 각 탭 상단에서 생성 SQL 전체를 복사하세요. 같은 발급 계정의 SQL Developer 새 워크시트에서 선택 해제 후 F5로 실행하고, 웹 새로고침으로 준비 상태를 확인하세요.</li>
+<li><strong>CSV 적재.</strong> 학습데이터 탭에서 선택 미션의 학습·TEST CSV를 교체 적재하고 원본 건수를 확인하세요.</li>
+<li><strong>전처리.</strong> RAW·CLEAN에서 각각 <strong>전처리 실행·저장</strong>을 열고 표시된 PREPARE 호출 전체를 F5로 실행하세요. <strong>SQL 실행 결과 연계 → 저장값 조회</strong>에서 FIT_YN·EXCLUDE_REASON·TRAIN·TEST를 확인하세요.</li>
+<li><strong>모델·평가.</strong> 각 방식의 INIT 또는 RETRAIN 실행 → 연계 → <strong>선택 모델 TEST 평가</strong> 순서입니다.</li>
+<li><strong>예측.</strong> 예측 CSV 적재 → 모델 선택·예측 실행 → 현황에서 <strong>미션과제 성공</strong> 확인. 바꾼 SQL과 결과를 설명하세요.</li></ol>
+<p class="note">테이블 생성 SQL을 다시 실행하면 기존 행이 삭제됩니다. 이미 준비한 객체·진행 기록을 확인할 때는 웹 브라우저 F5 또는 <strong>최종 현황 확인</strong>을 사용하세요.</p></article>
+<article class="card" id="creative-task"><h3>창의과제 · 본인 데이터와 SQL로 해결하기</h3>
+<ol><li><strong>설계:</strong> 해결할 문제·활용 상황, 데이터 출처, 식별키·설명변수·타깃, TRAIN/TEST 분할과 별도 예측 입력을 정합니다.</li>
+<li><strong>직접 구현:</strong> <code>sql/custom/creative/01_tables.sql</code>·<code>02_procedure.sql</code>의 이름·입출력 규약을 읽고 테이블·프로시저 SQL을 직접 작성해 DB에 적용합니다. 웹은 생성 SQL·실행 답안을 제공하지 않습니다.</li>
+<li><strong>적재·전처리.</strong> 웹 새로고침으로 객체 확인 → 본인 CSV 적재 → 원본 조회 → 직접 RAW/CLEAN 전처리·COMMIT → SQL 실행 결과 연계 → 저장값 조회.</li>
+<li><strong>모델·검증:</strong> 직접 두 모델 생성 → 웹 연계 → RAW/CLEAN TEST 평가 → 예측 CSV 적재 → 모델 선택·예측 실행을 수행합니다.</li>
+<li><strong>완료:</strong> 현황의 세부 작업과 <strong>창의과제 성공</strong>을 확인합니다. 설계 이유·실제 활용 방법·한계까지 설명합니다.</li></ol>
+<p class="note">창의 원본은 TRAIN·TEST·별도 예측 합계 <strong>10,000건 이하</strong>입니다. 직접 SQL 생성·누적 적재도 포함하며 RAW/CLEAN 준비행을 원본 사례로 다시 세지 않습니다.</p></article>
+<article class="card" id="evidence"><h3>배포 사이트에서 완료 여부 확인</h3>
+<div class="table-shell"><table><thead><tr><th>현황의 성공 표시</th><th>확인할 내용</th></tr></thead><tbody>
+<tr><th>오브젝트 생성 성공</th><td>테이블 3개와 실행 프로시저의 존재·유효 상태·입출력 규약</td></tr>
+<tr><th>학습자료 적재 성공</th><td>원본과 RAW/CLEAN 전처리·학습 제공/TEST 행 및 웹 연계 기록</td></tr>
+<tr><th>모델생성 평가 성공</th><td>현재 데이터에 맞는 RAW/CLEAN 모델과 두 모델의 TEST 평가</td></tr>
+<tr><th>모델예측 실행 성공</th><td>현재 모델·현재 예측 입력으로 실제 예측 실행 성공</td></tr>
+</tbody></table></div>
+<p>현황표와 각 단계 <strong>상단 우측</strong>의 개수는 같습니다. 작업번호(파랑 ✓ 성공 / 주황 ○ 대기)에 초점을 두면 설명이, 누르면 상세 기준이 열립니다. × 또는 ESC로 닫으세요.</p>
+<p><strong>① RAW → ② CLEAN</strong> 양쪽에서 전처리·모델 생성·TEST 평가를 수행하세요. 원본·프로시저·모델·예측 입력이 달라지면 해당 기준을 다시 검증합니다. 네 단계가 모두 성공하면 도장이 표시됩니다. 제출할 Render 사이트에서 본인 정보·선택 미션·확인 시각·실제 결과를 확인하세요.</p></article>
+<article id="mission-binding" class="hint"><h3>미션을 바꿀 때</h3><p><strong>선택 미션 / DB 규약 확인 / 마지막 전처리·모델 연계</strong>를 비교하세요. ‘DB 미션으로 돌아가기’는 같은 객체의 연계를 복원합니다. 새 주제는 기존 작업을 보관한 뒤 그 주제의 객체·RUN·CSV를 적용하세요. CSV는 대상 테이블만 있어도 적재할 수 있습니다.</p>
+<p>객체 준비는 세 테이블의 컬럼과 RUN 소스·컴파일·인자로, 모델 연계는 생성 시각과 입력 속성으로 확인합니다. 현재 선택·객체와 연계가 일치해야 평가·예측이 열립니다.</p></article>
+<p class="hint">미션 객체를 모두 삭제하면 생성 전으로 표시합니다. 일부만 남으면 남은 객체를 확인하세요. 기본과제 객체 삭제는 미션 진행에 영향을 주지 않습니다.</p>
+<details id="source-and-db"><summary>SQL 파일 적용·수정과 객체 이름</summary><div class="detail-body">
+<p>예시 <code>STUDENT00.OML_MISSION_RUN</code>의 STUDENT00은 객체 소유자입니다. SQL Developer의 접속 계정과 CURRENT_SCHEMA 모두 본인 발급 계정을 사용하세요.</p>
+<div class="table-shell"><table><thead><tr><th>과제</th><th>테이블 파일</th><th>실행 프로시저 파일</th></tr></thead><tbody>
+<tr><th>기본</th><td>sql/schema.sql · prepared_table.sql · prediction_table.sql</td><td>sql/classifier.sql</td></tr>
+<tr><th>미션</th><td>sql/custom/mission/01_tables.sql</td><td>sql/custom/mission/02_procedure.sql</td></tr>
+<tr><th>창의</th><td>sql/custom/creative/01_tables.sql</td><td>sql/custom/creative/02_procedure.sql</td></tr>
+</tbody></table></div>
+<p>SQL Developer에서 선택 해제 후 <strong>F5</strong>는 전체 스크립트, Ctrl+Enter는 커서의 한 문장을 실행합니다. COMMENT 오류가 나면 먼저 CREATE 결과를 보세요. RUN 정의를 수정한 경우에만 CREATE OR REPLACE 전체를 적용하세요. ALTER PROCEDURE COMPILE은 DB에 있는 정의를 컴파일합니다. 기본과제는 <strong>프로시저 다시 등록</strong>을 사용할 수 있습니다.</p>
+<p>RUN 인자는 p_action·p_mode·p_result·p_sql입니다. EVALUATE는 VARIANT·ACTUAL·PREDICTED·N, PREDICT는 CASE_ID·PREDICTED·PROBABILITY를 반환합니다.</p>
+<p><a id="assignment-guide-link" href="reference/student/assignment-template-guide.html">객체·프로시저 입출력 규약 상세 보기</a></p>
+</div></details>
+<details><summary>CSV·정제·재학습에서 지킬 규칙</summary><div class="detail-body"><ul>
+<li>웹 CSV는 UTF-8(BOM 허용), 쉼표 구분, 테이블 컬럼과 일치하는 영문 헤더, 파일당 2 MiB·5,000행까지입니다. 대상 테이블을 확인하고 교체를 승인하면 바인드 INSERT 하나로 500행씩 적재합니다.</li>
+<li>미션은 TRAIN 1,200 / 고정 TEST 300 / 예측 30행입니다. 설명변수는 0~100 지수이며 빈 값·unknown·999999를 점검합니다. TEST와 정답을 보존하세요.</li>
+<li>원본·RUN 변경 후 전처리 → 전체 다시 학습 → 연계 → TEST 재평가 순서입니다. PREPARED·FIT_YN만 수동 수정했다면 COMMIT 후 다시 학습하세요. PREPARE 재실행은 수동 수정값을 교체합니다.</li>
+<li>초기화는 필요한 범위(데이터·전처리·모델·확정·객체)만 선택하세요. 미션은 해당 SQL 가이드, 창의는 본인 SQL을 사용합니다.</li>
+</ul></div></details>
+<details><summary>코딩도움말과 예측 결과 읽기</summary><div class="detail-body">
+<p><strong>화면 → 이벤트 → API → 서비스 → DB 연결 → 실행 SQL</strong> 순서로 실제 파일을 추적합니다. 왼쪽 파일·구간을 선택하면 오른쪽 파일 전체에서 해당 위치로 이동합니다.</p>
+<p>미션·창의의 직접 수행 버튼은 마지막 단계의 <strong>실행 SQL</strong>을, ?는 화면 FLOW를 엽니다. 선택한 작업의 실행문만 복사하세요. 내부 .sql 원문은 DB 연결 단계에서 참고합니다. 창의는 본인 RUN 호출과 고정 객체 정리만 제공합니다. 기본과제는 원본과 <strong>실행용 런타임 SQL</strong>을 구분합니다.</p>
+<p>식별키는 파랑, 설명변수는 초록, 타깃은 보라, 기타는 회색입니다. 색과 역할 배지를 함께 읽으세요. 예측은 학습과 같은 특성 이름·의미·단위·전처리를 사용합니다.</p>
+<p>예측 입력과 PREPARED 값은 DB에 저장됩니다. 기본·제공 미션 프로시저의 분류·확률은 조회 결과이고 화면 기록은 새로고침하면 지워집니다. 성공 요약의 DB 저장·이관은 아래 ‘진행 상태 공유’를 확인하세요. 창의 프로시저의 별도 결과 저장은 본인이 구현한 SQL에 따릅니다.</p>
+<p>진행바가 끝나면 결과를 확인하세요. 문의 시 작업명·첫 오류 코드를 전달하고 비밀번호·Wallet은 제외하세요.</p>
+</div></details>
+<details id="progress-storage"><summary>진행 상태 공유 — 로컬·Render가 같은 Oracle 기록 사용</summary><div class="detail-body">
+<p><strong>같은 DB·발급 계정·학번</strong>이면 로컬과 Render에서 F5로 열린 단계의 기록을 복원합니다. 이전 버전의 <code>assignmentBusy is not defined</code>는 화면 준비 중 첫 조회 오류입니다. 수정본에서 F5를 누르세요.</p>
+<p><strong>전처리 오류(7번 자전거 포함).</strong> ‘5행’은 RUN을 호출한 위치일 수 있습니다. 스크립트 출력의 첫 오류를 확인하세요. ORA-20031은 RUN 미등록, ORA-20032는 컴파일 오류, ORA-20033은 선택 미션과 테이블 불일치입니다. RUN만 고칠 때는 스키마의 RUN 탭에서 등록하세요. 정상 테이블 세 개는 <strong>3/4 완료</strong>로 유지됩니다.</p>
+<p>미션은 RAW와 CLEAN 중 어느 쪽부터 전처리해도 됩니다. SQL Developer에서 한 방식을 실행하고 <strong>SQL 실행 결과 연계</strong>를 누르세요. 현황 탭의 <strong>최종 현황 확인</strong>에서 두 방식의 성공·대기를 따로 볼 수 있습니다. 객체·원본이 준비되고 두 방식 모두 연계되면 <strong>2/4 단계 완료</strong>입니다. ‘이어서 하기’를 누르면 남은 작업 카드가 열립니다.</p>
+<p>학습 원본을 교체한 뒤 CLEAN만 다시 전처리·연계했다면 이전 RAW는 대기입니다. RAW를 다시 전처리·연계하면 두 방식이 복원됩니다. 조회가 실패하면 직전 확인 시각을 봅니다. ‘연계 기록은 저장했습니다’ 또는 ‘다른 DB 작업이 진행 중’이면 최종 현황을 다시 확인하세요.</p>
+<p>전처리·학습 데이터를 변경했다면 모델을 다시 학습해 연계하세요. 재로그인 후에도 현재 모델의 TEST 정답 수·전체 건수·정확도를 확인할 수 있습니다. 등급별 집계는 TEST 평가에서 조회하세요.</p>
+<div class="table-shell"><table><thead><tr><th>항목</th><th>저장 위치·동작</th></tr></thead><tbody>
+<tr><th>원본·전처리·RUN·모델</th><td>발급 계정의 Oracle 실습 객체</td></tr>
+<tr><th>선택·연계·평가·예측</th><td>OML_WEB_STATE에 학번별 미션 선택, 검증 지문·모델·생성 시각·건수 저장</td></tr>
+<tr><th>브라우저</th><td>쿠키·세션은 인증용. 탭은 주소에, 상세표·선택 파일은 해당 화면에 유지</td></tr>
+</tbody></table></div>
+<p>로그인 후 필요한 관리 테이블을 준비합니다. 저장 실패는 화면에 표시됩니다. <strong>이전 로컬 기록 이관</strong>은 기존 소스와 runtime 파일을 보관한 뒤 Render 배포 전에 한 번 실행하세요. STUDENT00을 본인 발급 계정으로 바꾸세요.</p>
+<pre><code>python -m backend.progress_store --owner STUDENT00 --student-id 본인학번</code></pre>
+<p>DB 기록이 없을 때만 model-choice·mission-selection JSON을 이관합니다. 이 파일은 Git·학생 ZIP에서 제외하세요. 신규 사용자는 바로 로그인합니다.</p>
+<p>로컬 Python 변경은 서비스 재시작 후, Render는 배포 후 적용됩니다. 같은 계정으로 다시 로그인해 <strong>최종 현황 확인</strong>을 누르세요. 진행 기록은 실습 데이터와 별도로 COMMIT됩니다.</p>
+</div></details>
+</section>
+<section id="assessment">
+<div class="section-title"><h2>03. 과제 평가 기준 — 총 100점</h2><p>LMS에 제출한 Render 사이트에서 실제 수행 결과를 확인합니다</p></div>
+<div class="table-shell"><table class="rubric"><thead><tr><th>과제</th><th>할 일</th><th>배점</th></tr></thead><tbody>
+<tr><th>기본<strong>50점</strong></th><td>제공 예제를 실행하고 전처리 전후·같은 TEST·예측 결과를 설명합니다.</td><td>수행·이해 40 / 데이터 5 / 검증 3 / 재현·제출 2</td></tr>
+<tr><th>미션<strong>30점</strong></th><td>12종 중 하나 선택 → 가이드 SQL로 객체 생성 → 화면 CSV 적재 → 직접 전처리·학습 → SQL 실행 결과 연계 → TEST 평가·예측. 수정한 이유와 결과를 설명합니다.</td><td>문제·목적 5 / 구현 20 / 제약 준수 5</td></tr>
+<tr><th>창의<strong>20점</strong></th><td>본인 데이터·SQL 설계 → 객체 생성·CSV 업로드 → 직접 전처리·학습 → 웹 연계·평가·예측 → 설계 이유·활용·한계 설명.</td><td>설계 10 / 이유·활용 10</td></tr></tbody></table></div>
+<p class="hint"><strong>창의 원본은 TRAIN·TEST·별도 예측 합계 10,000건 이하.</strong> 직접 SQL 생성·누적 적재도 포함합니다. 웹 CSV는 파일당 5,000행 / 2 MiB입니다. 전체 10,000건은 수업 제한이므로 본인 SQL에서도 검사하세요.</p>
+<p>AI 보조는 허용합니다. 도움받은 범위와 직접 실행·수정·검증한 내용을 기록하세요. 학번·이름만 바꾼 복제 제출은 제공자·이용자 모두 감점하며 공통 샘플·정상 토론과 구분합니다.</p>
+<details><summary>세부 평가 기준</summary><div class="detail-body"><ul>
+<li>수행·이해 40: 직접 실행 10 / 정답·TRAIN·TEST 구분과 평가 정보가 학습에 섞이지 않는 이유 10 / 웹→프로시저→Oracle 흐름 10 / 입력 변경·오류 해결·결과 해석 10.</li>
+<li>데이터 5: 사례·출처·정답 근거 2 / 빈 값·중복·이상치 처리 2 / 학습·평가 분리 1.</li>
+<li>검증 3: 기준 모델과 비교 1 / 정밀도·재현율·오분류 확인 1 / 한계·개선 1.</li>
+<li>재현·제출 2: Render 사이트 접속·로그인·DB 연결과 과제 결과 확인, LMS에 네 가지 필수 정보 제출, 공개 화면·소스의 개인 비밀번호·키 제외.</li></ul>
+<p>이해도 40점은 전체 실행·설명을 확인하되 기본과제에 한 번만 포함합니다. 정확도·화면 장식·기능 수·AI 미사용만으로 별도 가산하지 않습니다.</p>
+<p>기본 데이터는 UCI의 2011년 주식 시세에 연습용 결함을 추가한 자료입니다. BUY/SELL을 분류하며 투자 수익을 보장하지 않습니다. 미션은 TRAIN 1,200 / TEST 300 / 예측 30행의 합성 데이터입니다. TRAIN 오류행의 학습 제외 기준과 사유는 PREPARED의 FIT_YN·EXCLUDE_REASON으로 확인·설명하고 TEST 전체는 보존합니다.</p></div></details>
+<div id="submit">
+<div class="section-title"><h2>제출 — 본인 정보·Git·Render·DB 계정을 LMS에 등록</h2><p>평가는 제출한 사이트에 접속해 진행합니다</p></div>
+<div class="table-shell"><table><thead><tr><th>제출 항목</th><th>방법·확인할 내용</th></tr></thead><tbody>
+<tr><th>제출물</th><td><strong>학번/이름 · Git 주소 · Render 주소 · student.env의 DB_USER와 DB_PASSWORD</strong>. <a href="#final-submission">맨 마지막 제출방법의 네 항목</a>을 본인 정보로 작성합니다.</td></tr>
+<tr><th>제출처</th><td><strong>LMS의 해당 과제 제출란</strong>에 네 가지 정보를 작성하고 제출 완료를 확인합니다.</td></tr>
+<tr><th>평가 대상</th><td>제출한 사이트의 메인 접속 정보·DB 연결과 기본·미션·창의과제의 실제 현황, 전처리·모델 비교·TEST 평가·예측 결과를 확인합니다.</td></tr>
+<tr><th>제출 마감</th><td><strong class="deadline">2026.12.18(금) 18:00 KST</strong></td></tr>
+</tbody></table></div>
+<ol id="lms-submission-steps">
+<li><a href="#deployment">Git·Render 배포</a>에 따라 본인 최신 소스를 배포합니다.</li>
+<li>Render 메인에서 학번·이름·DB 비밀번호로 연결 테스트 후 로그인합니다. 세 과제의 최종 현황, RAW/CLEAN의 같은 TEST 평가와 현재 입력의 예측 결과를 확인하세요.</li>
+<li><a href="#final-submission">맨 마지막 제출방법</a>에 따라 LMS에 네 항목을 작성합니다.</li>
+<li>제출 완료 후 등록한 링크와 DB 접속을 다시 확인하고 평가 기간 동안 유지하세요.</li></ol>
+<p class="note" id="submission-checks">Render 주소에는 운영 중인 사이트의 HTTPS 메인 주소를, Git 주소에는 본인 저장소의 .git 주소를 작성합니다. localhost·127.0.0.1·로컬 파일·Render 관리 화면·/healthz 주소를 사이트 주소로 제출하지 마세요. 평가용 DB_USER·DB_PASSWORD는 LMS 과제 제출란에 제공하고, Git·공개 화면에는 올리지 않습니다.</p>
+</div>
+
+</section>
+<section id="deployment">
+<div class="section-title"><h2>04. Git·Render 배포</h2><p>평가 사이트 배포 · 본인 저장소 · 본인 DB 계정</p></div>
+<div class="flow" aria-label="배포 순서"><b>Git 업로드</b>→<b>Render 연결</b>→<b>환경변수·Secret Files</b>→<b>배포·DB 확인</b></div>
+<p class="note">서비스별 본인 DB 계정·프로세스 하나를 사용합니다. 배포 완료 후 <a href="#final-submission">맨 마지막 제출방법의 네 가지 정보를 LMS 과제에 제출</a>해야 합니다.</p>
+<details id="github"><summary>1. 본인 GitHub에 소스 배포하기</summary><div class="detail-body">
+
+<ol><li>GitHub에서 본인 <strong>빈 저장소</strong>를 만듭니다. README 자동 추가를 끄고 Code → HTTPS 주소를 복사하세요.</li><li><code>git --version</code>을 확인하고 없으면 Git for Windows를 설치합니다.</li><li>아래 주소를 본인 값으로 바꿔 미리보기합니다. 아직 접속·업로드하지 않습니다.</li></ol>
+<div class="command"><div class="command-head"><span>PowerShell · 주소 변경 후 미리보기</span></div><pre><code>.\scripts\deploy-github.ps1 -Repository "https://github.com/YOUR_GITHUB_ID/YOUR_REPOSITORY.git"</code></pre></div>
+<p>목록 확인 후 본인 정보와 <code>-Push</code>로 업로드합니다.</p>
+<div class="command"><div class="command-head"><span>PowerShell · 본인 주소·정보로 변경 후 업로드</span></div><pre><code>.\scripts\deploy-github.ps1 -Repository "https://github.com/YOUR_GITHUB_ID/YOUR_REPOSITORY.git" -AuthorName "본인 Git 표시 이름" -AuthorEmail "본인 GitHub 커밋 이메일" -Push</code></pre></div>
+<p>GitHub main에서 최신 커밋·app.py·security/students.json을 확인하세요. 본인 JSON 한 행이 보이고 student.env·Wallet은 없어야 합니다. 수정 후에도 미리보기 → -Push 순서입니다. -Prepare는 업로드 없이 로컬 준비만 합니다.</p>
+<p>본인 한 명의 security/students.json은 포함하고, 개인 환경·전체 명단·Wallet은 제외합니다. 비밀번호를 코드·URL에 넣지 마세요. 인증 실패는 저장소 권한, 작성자 오류는 AuthorName·AuthorEmail을 확인합니다. 강사용 주소와 강제 push는 사용하지 않습니다.</p>
+<p><a href="https://docs.github.com/en/get-started/git-basics/set-up-git" target="_blank" rel="noopener">Git·인증 공식 안내</a></p>
+</div></details>
+<details id="render-settings" open><summary>2. Render Web Service 만들기</summary><div class="detail-body">
+<p>Render Dashboard → <strong>New → Web Service → Git Provider → GitHub</strong>에서 본인 저장소를 연결합니다. 서비스명·지역을 정하고 아래 파일이 있는지 확인하세요.</p>
+<div class="settings"><pre><code>app.py · requirements.txt · backend/hosting.py
+scripts/render-build.sh · scripts/render-start.sh</code></pre></div>
+<div class="table-shell"><table><thead><tr><th>Render 항목</th><th>입력값</th><th>확인</th></tr></thead><tbody>
+<tr><th>Source / Repository</th><td>Git Provider · 본인 GitHub 저장소</td><td>Source는 코드 저장소 연결입니다.</td></tr>
+<tr><th>Branch</th><td><code>main</code></td><td>Git 업로드한 브랜치와 일치</td></tr>
+<tr><th>Language</th><td>Python 3</td><td>Web Service 사용</td></tr>
+<tr><th>Root Directory</th><td>비워 둠</td><td>app.py가 저장소 루트에 있어야 합니다.</td></tr>
+<tr><th>Build Command</th><td><code>bash scripts/render-build.sh</code></td><td>패키지 설치·의존성·구문 검사</td></tr>
+<tr><th>Start Command</th><td><code>bash scripts/render-start.sh</code></td><td>플랫폼 PORT·0.0.0.0·단일 프로세스</td></tr>
+<tr><th>Health Check Path</th><td><code>/healthz</code></td><td>Advanced 또는 Settings → Health Checks</td></tr>
+<tr><th>Auto-Deploy</th><td>On Commit</td><td>연결한 main의 push 때 자동 배포</td></tr>
+</tbody></table></div>
+<p class="note">요금제는 사용 한도를 확인하세요. 자동 배포는 Git Provider 연결에서 지원합니다. <a href="https://render.com/docs/web-services" target="_blank" rel="noopener">Render 서비스 공식 안내</a></p>
+</div></details>
+<details id="render-environment" open><summary>3. Environment 키와 Secret Files 등록하기</summary><div class="detail-body">
+<p><strong>Environment → Add Environment Variable</strong>에서 Key / Value를 한 줄씩 추가하거나 <strong>Add from .env</strong>에 아래 예시를 붙입니다. <strong>주황색은 본인 값으로 변경</strong>하고 <strong>초록색은 안내된 값을 그대로 유지</strong>합니다. 중괄호·암호 안내 문구는 실제 값으로 바꿉니다.</p>
+<div class="command"><div class="command-head"><span>Render Environment · 주황: 본인 값 / 초록: 그대로</span></div><pre><code><span class="env-personal">DB_USER={본인_DB_계정}</span>
+DB_DSN=pcuora_low
+<span class="env-personal">DB_PASSWORD={본인_DB_비밀번호}</span>
+<span class="env-fixed">PYTHON_VERSION=3.12.10</span>
+PYTHONUNBUFFERED=1
+<span class="env-personal">SECRET_KEY={새로_생성한_64자리_난수}</span>
+<span class="env-fixed">WALLET_DIR=/etc/secrets</span>
+<span class="env-personal">WALLET_PASSWORD="본인의_Wallet_다운로드_암호"</span>
+ORACLE_CLIENT_LIB=</code></pre></div>
+<div class="guide-notice guide-change"><strong>! 본인 값 입력 · DB_USER / DB_PASSWORD / SECRET_KEY / WALLET_PASSWORD</strong><p><strong>DB_USER</strong>는 security/students.json의 본인 행 <code>db_user</code>와 같은 대문자 발급 계정입니다(예: STUDENT00). 로그인 계정은 학번·이름으로 찾은 JSON이 결정합니다. <strong>DB_PASSWORD</strong>는 로그인에 쓸 실제 DB 암호, <strong>SECRET_KEY</strong>는 아래 명령으로 생성한 64자리 난수입니다. <strong>WALLET_PASSWORD</strong>는 배포된 security/student.env에서 Wallet 암호를 복사하세요.</p></div>
+<div class="guide-notice guide-keep"><strong>✓ Render에서 그대로 사용 · WALLET_DIR=/etc/secrets</strong><p><strong>/etc/secrets는 Render가 Secret Files를 제공하는 기본 폴더 경로입니다.</strong> WALLET_DIR 키를 직접 추가하고 이 경로를 그대로 입력하세요. 아래 두 Secret Files도 등록해야 합니다. Render의 기존 WALLET_ZIP은 제거하고 로컬의 WALLET_ZIP은 유지하세요.</p></div>
+<div class="guide-notice guide-keep"><strong>✓ Render Python 고정 · PYTHON_VERSION=3.12.10</strong><p>패치 번호까지 그대로 입력하세요. 로컬 .venv는 별도로 관리합니다. 로컬 허용 버전은 3.12~3.14 x64이며 3.12를 권장합니다. <strong>3.15 이상은 지원하지 않습니다.</strong></p></div>
+<p class="note">DB_DSN은 제공 Wallet의 서비스 별칭 <code>pcuora_low</code>를 사용하며 다른 별칭을 쓰면 tnsnames.ora와 맞춥니다. ORACLE_CLIENT_LIB는 비워 Thin 연결을 사용합니다. 실제 비밀번호·키는 본인 Render에 입력하고 공개 Git에는 넣지 않습니다.</p>
+<div class="command"><div class="command-head"><span>로컬 PowerShell · SECRET_KEY 생성</span></div><pre><code>.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"</code></pre></div>
+<p class="note">PORT·RENDER_EXTERNAL_HOSTNAME은 Render가 제공합니다. 명단은 Git 파일이 OML_ROSTER_FILE보다 우선합니다. 추가 도메인은 OML_ALLOWED_HOSTS에 호스트명으로 등록합니다.</p>
+<p><strong>Environment → Secret Files → Add Secret File</strong>에서 다음 이름과 내용을 등록합니다. Wallet ZIP을 로컬에서 풀어 파일 원문을 붙이세요.</p>
+<div class="table-shell"><table><thead><tr><th>Filename</th><th>내용</th></tr></thead><tbody>
+<tr><th>tnsnames.ora</th><td>제공된 Wallet의 원문</td></tr>
+<tr><th>ewallet.pem</th><td>제공된 Wallet의 원문</td></tr>
+</tbody></table></div>
+<p class="hint"><strong>등록 후 파일 위치:</strong> <code>/etc/secrets/tnsnames.ora</code> · <code>/etc/secrets/ewallet.pem</code>. Filename에는 <strong>파일명만</strong> 입력하고 Contents에는 같은 Wallet의 파일 전체 원문을 붙입니다. ZIP 자체나 /etc/secrets 경로를 Contents에 넣지 않습니다.</p>
+<p>명단은 <a href="#student-roster">앞에서 수정한 security/students.json</a>을 Git으로 전달합니다. Secret Files에 다시 등록하지 않습니다.</p>
+<p>환경변수는 <strong>Save and deploy</strong>로 기존 빌드에 적용하거나 <strong>Save, rebuild, and deploy</strong>로 다시 빌드·배포합니다. <strong>Save only</strong>는 다음 배포 때 적용됩니다. Secret Files는 <strong>Save Changes</strong>를 누르면 파일을 반영하는 배포가 자동 시작됩니다. <a href="https://render.com/docs/configure-environment-variables" target="_blank" rel="noopener">환경변수·Secret Files 공식 안내</a> · <a href="https://render.com/docs/python-version" target="_blank" rel="noopener">Python 버전 안내</a></p>
+</div></details>
+<details id="render-db-troubleshooting" open><summary>최근 Render DB 접속 실패 사례 · 원인과 해결 순서</summary><div class="detail-body">
+<p><strong>접속 실패 원인은 Secret Files에서 누락된 Wallet 파일이었습니다.</strong> 로컬은 제공 ZIP을 읽지만 Render는 /etc/secrets에 등록한 파일을 읽습니다.</p>
+<div class="table-shell"><table><thead><tr><th>설정</th><th>로컬 PC</th><th>Render</th></tr></thead><tbody>
+<tr><th>DB 계정</th><td>students.json에서 학번·이름으로 db_user 결정. 인증 성공 시 student.env에 저장</td><td>같은 JSON 사용. Environment의 DB_USER도 일치시킴</td></tr>
+<tr><th>DB_PASSWORD</th><td>입력한 암호로 DB 인증 후 저장</td><td>입력값과 Environment를 대조한 뒤 실제 DB 인증</td></tr>
+<tr><th>Wallet</th><td>WALLET_DIR를 비우고 WALLET_ZIP 사용</td><td>WALLET_DIR=/etc/secrets. ZIP·student.env는 자동 복사되지 않음</td></tr>
+<tr><th>DB_DSN</th><td colspan="2">tnsnames.ora의 서비스 별칭 사용. 제공 Wallet은 pcuora_low·pcuora_high 지원</td></tr>
+</tbody></table></div>
+<ol><li>학생 ZIP의 security/Wallet_PCUORA.zip을 풉니다.</li>
+<li><a href="#render-environment">Environment → Secret Files</a>에 같은 Wallet의 tnsnames.ora·ewallet.pem 원문을 각각 등록합니다. PEM의 BEGIN/END 줄과 줄바꿈을 보존하세요.</li>
+<li>WALLET_DIR가 WALLET_ZIP보다 우선합니다. WALLET_PASSWORD는 배포된 student.env의 값을 복사하고 ORACLE_CLIENT_LIB는 비워 Thin 연결을 사용하세요.</li>
+<li>Secret Files의 Save Changes 후 자동 배포가 Live가 될 때까지 기다립니다. 파일만 바꿨다면 Git push는 필요 없습니다. 환경변수의 Save only는 다음 배포에 적용됩니다.</li>
+<li>Render 메인에서 학번·이름·DB 비밀번호를 입력하고 DB 연결 테스트 → 로그인을 확인합니다. /healthz는 웹 프로세스만 확인합니다.</li></ol>
+<p class="note"><strong>DB-CONNECTION</strong>은 Wallet 파일을 읽는 단계에서도 표시됩니다. ORA-/DPY- 코드가 없다면 먼저 두 파일의 이름과 내용을 확인하세요. 이후 DB_DSN, Wallet 암호, DB 사용 상태와 네트워크를 확인합니다. Render에 student.env 안내가 나오면 Environment와 Secret Files를 점검하세요.</p>
+</div></details>
+<details id="render-check" open><summary>4. 배포 확인과 다음 수정 반영</summary><div class="detail-body">
+<ol><li><strong>Deploys / Events</strong>에서 Git 최신 커밋과 배포 커밋을 비교하고 Live 상태를 확인합니다. 자동 배포가 꺼져 있으면 <strong>Manual Deploy → Deploy latest commit</strong>을 실행합니다.</li>
+<li>표시된 HTTPS 주소의 <code>/healthz</code>를 열어 <code>{"status":"ok"}</code>를 확인합니다. 이는 웹 프로세스 응답이며 DB 연결 성공을 뜻하지 않습니다.</li>
+<li>Render 메인에서 <strong>학번·이름·DB 비밀번호 → 연결 테스트 → 로그인</strong>합니다. 서버 DB_PASSWORD와 일치하고 DB 접속에 성공해야 로그인됩니다. 입력값 저장은 학번·이름만 저장하며 비밀번호는 브라우저 저장소·student.env에 쓰지 않습니다.</li>
+<li>수정 후 본인 Git에 다시 -Push합니다. Render의 On Commit 배포와 최신 커밋을 확인한 뒤 새로고침합니다. 재배포·재시작 후에는 다시 로그인합니다.</li></ol>
+<div class="hint"><strong>LMS 제출 전 최종 확인</strong> · Git 최신 커밋 → Render 배포 완료 → /healthz → 메인 로그인·DB 연결 성공 → 세 과제의 실제 결과 순서로 확인한 뒤 <a href="#final-submission">네 가지 제출 정보를 LMS에 등록</a>하세요. 평가용 DB 계정·암호는 LMS 과제 제출란으로 제공하며 Git·공개 화면에는 올리지 않습니다.</div>
+
+<p class="note"><a href="https://render.com/docs/deploys" target="_blank" rel="noopener">자동·수동 배포 안내</a> · <a href="https://render.com/docs/health-checks" target="_blank" rel="noopener">상태 확인 안내</a></p>
+</div></details>
+</section>
+<section id="final-submission" class="final-submission" aria-labelledby="final-submission-title">
+<header class="final-submit-head"><p class="final-submit-kicker">LMS 과제 제출 · 필수 4항목</p><h2 id="final-submission-title">제출방법</h2><p>아래 네 가지를 모두 본인 정보로 작성하세요.</p></header>
+<ol class="final-submit-list" id="lms-final-items">
+<li><div><h3>학번/이름</h3><p>본인의 학번과 이름을 작성합니다.</p></div></li>
+<li><div><h3>Git 주소</h3><code>https://github.com/본인의깃허브ID/본인의레포지터리이름.git</code></div></li>
+<li><div><h3>Render 주소</h3><code>https://본인의서비스명.onrender.com</code></div></li>
+<li><div><h3>student.env 계정</h3><p><strong>DB_USER와 DB_PASSWORD를 제공합니다.</strong></p><pre><code>DB_USER=본인의_DB_계정
+DB_PASSWORD=본인의_DB_비밀번호</code></pre><p>빈 값이나 예시 대신 본인 발급 DB 계정과 실제 접속되는 암호를 작성하세요. Render의 DB_PASSWORD도 같은 암호여야 합니다.</p></div></li>
+</ol>
+<p class="final-submit-action">위 4가지를 작성해서 LMS 과제에 제출하시면 됩니다.</p>
+</section>
+<footer><span>COM22417 · Python × Oracle Machine Learning</span><span>최종 소스 기준 · 환경 설정 / 수행 / 평가 / 배포</span></footer>
+</main>
+<script>
+// 배포 ZIP, 소스 폴더, 웹에서 각각 같은 실습 가이드로 연결합니다.
+var assignmentGuide=document.getElementById('assignment-guide-link');
+if(location.protocol==='http:'||location.protocol==='https:')assignmentGuide.href='/download/assignment-template-guide.html';
+// 메뉴 높이에 맞춰 이동 위치를 확보합니다. 작은 화면·글자 확대에서도 제목을 가리지 않습니다.
+var guideNav=document.querySelector('.quick-nav');
+new ResizeObserver(function(){document.documentElement.style.scrollPaddingTop=(guideNav.offsetHeight+16)+'px';}).observe(guideNav);
+// 명령만 복사합니다. 파일 설정 예시는 실행 명령과 구분합니다.
+document.querySelectorAll('.command').forEach(function(box){
+  var button=document.createElement('button');button.type='button';button.className='copy';button.textContent='복사';button.setAttribute('aria-label',box.querySelector('.command-head span').textContent+' 명령 복사');
+  button.addEventListener('click',async function(){
+    var command=box.querySelector('code');
+    try{await navigator.clipboard.writeText(command.textContent);button.textContent='복사됨';}
+    catch(error){var range=document.createRange();range.selectNodeContents(command);var selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Ctrl+C';}
+    setTimeout(function(){button.textContent='복사';},1800);
+  });box.querySelector('.command-head').appendChild(button);
+});
+(function(){
+  var output=document.getElementById('font-size'),minus=document.getElementById('font-minus'),plus=document.getElementById('font-plus');
+  function setSize(value){var size=Math.max(14,Math.min(22,Number(value)||16));document.documentElement.style.setProperty('--size',size+'px');output.value=size;minus.disabled=size<=14;plus.disabled=size>=22;try{localStorage.setItem('com22417-guide-font-v2',String(size));}catch(error){}}
+  minus.addEventListener('click',function(){setSize(Number(output.value)-2);});plus.addEventListener('click',function(){setSize(Number(output.value)+2);});
+  var saved=16;try{saved=localStorage.getItem('com22417-guide-font-v2')||16;}catch(error){}setSize(saved);
+})();
+</script>
+</body>
+</html>
