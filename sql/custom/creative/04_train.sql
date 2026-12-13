@@ -1,0 +1,24 @@
+SET DEFINE OFF
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+BEGIN
+  IF SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> USER THEN
+    RAISE_APPLICATION_ERROR(-20030,'발급 계정과 현재 스키마가 다릅니다.');
+  END IF;
+END;
+/
+ALTER SESSION SET NLS_NUMERIC_CHARACTERS = '.,';
+VARIABLE result REFCURSOR
+VARIABLE stmt CLOB
+BEGIN
+  OML_CREATIVE_RUN('INIT','RAW',:result,:stmt);
+END;
+/
+PRINT result
+BEGIN
+  OML_CREATIVE_RUN('INIT','CLEAN',:result,:stmt);
+END;
+/
+PRINT result
+SELECT prep_mode,source_kind,fit_yn,exclude_reason,COUNT(*) AS n
+FROM OML_CREATIVE_PREPARED
+GROUP BY prep_mode,source_kind,fit_yn,exclude_reason ORDER BY 1,2,3,4;
